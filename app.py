@@ -32,8 +32,9 @@ cluster_name={
     5:"Ultra Rich Customer",
 }
 df["Customer_Type"] = df["Cluster"].map(cluster_name)
-st.subheader("Centers Center")
-st.dataframe(df)
+with st.expander("Cluster Center"):
+    st.subheader("Cluster Center")
+    st.dataframe(df)
 st.subheader("Customer type")
 st.dataframe(df[["Age","Income","Online_Spending","Cluster","Customer_Type"]])
 st.subheader("Cluster center")
